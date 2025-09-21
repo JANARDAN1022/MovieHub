@@ -10,9 +10,10 @@
 │ name            │    │ id (PK)         │    │ user_id (FK)    │
 │ email           │    │ title           │    │ vote_type       │
 │ role            │    │ description     │    │ created_at      │
-│ created_at      │    │ created_at      │    │ updated_at      │
-│ updated_at      │    │ updated_at      │    └─────────────────┘
-└─────────────────┘    └─────────────────┘           │
+│ created_at      │    │ view_count      │    │ updated_at      │
+│ updated_at      │    │ created_at      │    └─────────────────┘
+└─────────────────┘    │ updated_at      │           │
+         │              └─────────────────┘           │
          │                       │                   │
          │                       │                   │
          │              ┌─────────────────┐          │
@@ -23,6 +24,15 @@
                         │ body            │          │
                         │ created_at      │          │
                         │ updated_at      │          │
+                        └─────────────────┘          │
+                                                     │
+         │              ┌─────────────────┐          │
+         └──────────────┤     visits      │          │
+                        ├─────────────────┤          │
+                        │ id (PK)         │          │
+                        │ user_id (FK)    │          │
+                        │ movie_id (FK)   │          │
+                        │ visited_at      │          │
                         └─────────────────┘          │
                                                      │
                         ┌─────────────────┐          │
@@ -39,10 +49,13 @@
 3. **movies** → **votes**: One-to-Many (a movie can have multiple votes)
 4. **users** → **comments**: One-to-Many (a user can write multiple comments)
 5. **movies** → **comments**: One-to-Many (a movie can have multiple comments)
+6. **users** → **visits**: One-to-Many (a user can visit multiple movies)
+7. **movies** → **visits**: One-to-Many (a movie can be visited by multiple users)
 
 ## Constraints
 
 - **Unique Constraint**: (user_id, movie_id) in votes table ensures one vote per user per movie
+- **Unique Constraint**: (user_id, movie_id) in visits table ensures one visit record per user per movie
 - **Foreign Key Constraints**: All foreign keys have CASCADE DELETE
 - **Role-based Access**: Users have 'user' or 'admin' roles
 - **Vote Types**: 'up' or 'down' votes only
@@ -52,3 +65,4 @@
 - Performance indexes on frequently queried columns
 - Composite indexes for vote lookups
 - Time-based indexes for sorting
+- Visit tracking indexes on user_id, movie_id, and visited_at
