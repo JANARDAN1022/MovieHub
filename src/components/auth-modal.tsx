@@ -306,7 +306,7 @@ export function AuthModal({
               </div>
               {isSignUp && (
                 <p className="mt-2 text-xs text-gray-500">
-                  Password must be at least 8 characters long
+                  Password must be at least 6 characters long
                 </p>
               )}
             </div>
